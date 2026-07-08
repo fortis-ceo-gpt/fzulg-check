@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FZulG Quick-Check — Fortis Home GmbH</title>
+<style>
+  :root{
+    --navy:#003366; --gold:#C9A84C; --white:#FFFFFF; --hellblau:#DCE6F2;
+    --zebra:#F0F5FF; --gruen:#D6F5D6; --gelb:#FFF4CC; --rot:#FFE0E0;
+    --gruen-t:#1e6b1e; --gelb-t:#8a6d00; --rot-t:#9a2b2b; --ink:#1a1a1a; --muted:#5f5f5f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; font-family:Calibri,"Segoe UI",Arial,sans-serif; color:var(--ink); background:#eef1f5; line-height:1.5;}
+  .wrap{max-width:840px; margin:0 auto; background:var(--white); min-height:100vh;}
+  header{background:var(--navy); color:var(--white); padding:18px 28px; border-bottom:4px solid var(--gold);}
+  header .brand{font-size:20px; font-weight:700; letter-spacing:.3px;}
+  header .sub{font-size:13px; color:var(--gold); margin-top:2px;}
+  main{padding:22px 28px 40px;}
+  h1{font-size:19px; color:var(--navy); margin:6px 0 2px;}
+  .lead{font-size:14px; color:var(--muted); margin:0 0 18px;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px;}
+  .field label{display:block; font-size:12px; font-weight:700; color:var(--navy); margin-bottom:3px;}
+  .field input{width:100%; padding:8px 10px; border:1px solid #c4cbd6; border-radius:6px; font:inherit;}
+  .qrow{display:flex; align-items:center; gap:14px; padding:9px 12px; border:1px solid #e2e6ee; border-radius:6px; margin-bottom:7px; background:var(--white);}
+  .qrow:nth-child(even){background:var(--zebra);}
+  .qrow .qt{flex:1; font-size:14px;}
+  .qrow .ko{display:inline-block; font-size:10px; color:var(--navy); background:var(--hellblau); border-radius:4px; padding:1px 6px; margin-left:6px; vertical-align:middle;}
+  .qrow select{width:140px; padding:7px 8px; border:1px solid #c4cbd6; border-radius:6px; font:inherit;}
+  .sectitle{font-size:15px; font-weight:700; color:var(--navy); margin:20px 0 4px; padding-bottom:4px; border-bottom:2px solid var(--gold);}
+  #result{margin-top:18px; border-radius:10px; padding:16px 18px; background:#f4f6fa; border:1px solid #e2e6ee;}
+  #result .ampel{font-size:24px; font-weight:700;}
+  #result .rec{font-size:14px; margin-top:5px;}
+  #result .score{font-size:13px; color:var(--muted); margin-left:10px;}
+  .btns{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;}
+  button{font:inherit; font-size:14px; padding:9px 16px; border-radius:6px; border:1px solid var(--navy); background:var(--navy); color:var(--white); cursor:pointer;}
+  button.secondary{background:var(--white); color:var(--navy);}
+  button:hover{opacity:.92;}
+  .disclaimer{font-size:11px; color:var(--muted); margin-top:20px; line-height:1.6; border-top:1px solid #e2e6ee; padding-top:12px;}
+  footer{background:var(--navy); color:#cdd6e4; font-size:11px; padding:10px 28px;}
+  @media print{
+    body{background:var(--white);} .wrap{max-width:none;}
+    .noprint{display:none !important;} header{border-bottom:4px solid var(--gold);}
+    .qrow select{border:none;}
+  }
+  @media (max-width:600px){.grid2{grid-template-columns:1fr;} .qrow{flex-direction:column; align-items:flex-start;} .qrow select{width:100%;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">FORTIS HOME GmbH — FZulG Advisory</div>
+    <div class="sub">Förderberatung Forschungszulage · Quick-Check zur Vorqualifikation</div>
+  </header>
+  <main>
+    <h1>FZulG Quick-Check</h1>
+    <p class="lead">Strukturierte Vorqualifikation des F&amp;E-Potenzials. Die Ampel und die Empfehlung berechnen sich automatisch. Keine Förderzusage.</p>
+
+    <div class="sectitle">Angaben</div>
+    <div class="grid2">
+      <div class="field"><label>Unternehmen</label><input id="c_firma" type="text" placeholder="Firmenname"></div>
+      <div class="field"><label>Ansprechpartner</label><input id="c_kontakt" type="text" placeholder="Name / Kontakt"></div>
+      <div class="field"><label>Aufgenommen von (Partner)</label><input id="c_partner" type="text" placeholder="z. B. Thomas Wagner"></div>
+      <div class="field"><label>Datum</label><input id="c_datum" type="date"></div>
+    </div>
+
+    <div class="sectitle">Prüffragen</div>
+    <div id="qs"></div>
+
+    <div id="result">
+      <div style="font-size:13px; color:var(--muted);">Bitte alle Prüffragen beantworten.</div>
+    </div>
+
+    <div class="btns noprint">
+      <button id="print">Als PDF speichern / drucken</button>
+      <button id="reset" class="secondary">Zurücksetzen</button>
+    </div>
+
+    <p class="disclaimer">
+      Die vorläufige Einschätzung ersetzt keine steuerliche oder rechtliche Prüfung und stellt keine Rechts- oder Steuerberatung dar. Die finale Bewertung erfolgt durch Fortis Home GmbH unter Einbindung der jeweils zuständigen Fachberater. Eine Bewilligung, Festsetzung oder Auszahlung der Forschungszulage kann nicht garantiert werden. Diese Anwendung verarbeitet die Eingaben ausschließlich lokal in Ihrem Browser; es werden keine Daten übertragen oder gespeichert.
+    </p>
+  </main>
+  <footer>Fortis Home GmbH · FZulG Advisory · vertraulich · v01</footer>
+</div>
+
+<script>
+(function(){
+  var Q=[
+    {id:"q1",t:"Konkrete Entwicklungsprojekte vorhanden?",ko:true},
+    {id:"q2",t:"Technische Unsicherheit — Lösungsweg nicht vorab bekannt?",ko:true},
+    {id:"q3",t:"Geht über Routine / Standardanpassung hinaus?",ko:true},
+    {id:"q4",t:"Mitarbeiter beteiligt und zuordenbar?",ko:false},
+    {id:"q5",t:"Zeiterfassung / Personalkostenunterlagen vorhanden?",ko:false},
+    {id:"q6",t:"Dokumentation / technische Nachweise vorhanden?",ko:false},
+    {id:"q7",t:"Wirtschaftliches Potenzial ausreichend?",ko:false}
+  ];
+  var wrap=document.getElementById("qs");
+  Q.forEach(function(q){
+    var row=document.createElement("div"); row.className="qrow";
+    var t=document.createElement("div"); t.className="qt"; t.innerHTML=q.t+(q.ko?' <span class="ko">Ausschlussfrage</span>':'');
+    var sel=document.createElement("select"); sel.id=q.id;
+    [["— · —",""],["Ja","2"],["Teilweise","1"],["Nein","0"]].forEach(function(o){
+      var op=document.createElement("option"); op.textContent=o[0]; op.value=o[1]; sel.appendChild(op);
+    });
+    sel.addEventListener("change",compute);
+    row.appendChild(t); row.appendChild(sel); wrap.appendChild(row);
+  });
+  function vals(){return Q.map(function(q){var v=document.getElementById(q.id).value; return v===""?null:parseInt(v,10);});}
+  function compute(){
+    var v=vals(), res=document.getElementById("result");
+    if(v.some(function(x){return x===null;})){
+      res.style.background="#f4f6fa"; res.style.borderColor="#e2e6ee";
+      res.innerHTML='<div style="font-size:13px; color:var(--muted);">Bitte alle Prüffragen beantworten.</div>'; return;
+    }
+    var ko=(v[0]===0)||(v[1]===0)||(v[2]===0);
+    var sum=v.reduce(function(a,b){return a+b;},0);
+    var softZero=v.slice(3).some(function(x){return x===0;});
+    var ampel,rec,bg,tc;
+    if(ko){ampel="Rot";bg="var(--rot)";tc="var(--rot-t)";rec="No-Go — kein FZulG-Mandat; ggf. nur Dokumentationsberatung.";}
+    else if(sum>=11&&!softZero){ampel="Grün";bg="var(--gruen)";tc="var(--gruen-t)";rec="Go — Angebot und Mandat vorbereiten.";}
+    else{ampel="Gelb";bg="var(--gelb)";tc="var(--gelb-t)";rec="Nachforderung — weitere Unterlagen oder Fachgespräch; Steuerberater einbinden.";}
+    res.style.background=bg; res.style.borderColor="transparent";
+    res.innerHTML='<div class="ampel" style="color:'+tc+'">'+ampel+
+      '<span class="score">Score '+sum+' / 14</span></div>'+
+      '<div class="rec" style="color:'+tc+'">'+rec+'</div>';
+  }
+  document.getElementById("reset").addEventListener("click",function(){
+    Q.forEach(function(q){document.getElementById(q.id).value="";}); compute();
+  });
+  document.getElementById("print").addEventListener("click",function(){window.print();});
+  var d=new Date(); document.getElementById("c_datum").value=d.toISOString().slice(0,10);
+  compute();
+})();
+</script>
+</body>
+</html>
